@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METAWIN - Crypto Prize Banner Ad</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        #ad-container {
+            width: 300px;
+            height: 250px;
+            background: #0a0a0a;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Background Elements */
+        .bg-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,0.3), transparent),
+                radial-gradient(1px 1px at 40px 70px, rgba(255,255,255,0.2), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.4), transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.3), transparent),
+                radial-gradient(1px 1px at 160px 30px, rgba(255,255,255,0.2), transparent),
+                radial-gradient(1px 1px at 200px 60px, rgba(255,255,255,0.3), transparent),
+                radial-gradient(1px 1px at 240px 20px, rgba(255,255,255,0.4), transparent),
+                radial-gradient(1px 1px at 280px 90px, rgba(255,255,255,0.2), transparent);
+            background-repeat: repeat;
+            background-size: 300px 250px;
+            opacity: 0;
+        }
+        
+        /* Scene Containers */
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+        }
+        
+        /* Scene 0: Opening - Mascot & Logo */
+        .scene-0 {
+            z-index: 12;
+        }
+        
+        .mascot {
+            width: 80px;
+            height: 100px;
+            background-image: url('assests/Mascot.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin-bottom: 15px;
+            opacity: 0;
+            transform: scale(0);
+        }
+        
+        .logo-wordmark {
+            width: 160px;
+            height: 45px;
+            background-image: url('assests/2697-Metawin-370x100-dark.370x100.100.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0;
+            transform: scale(0);
+        }
+        
+        /* Scene 1: Hook */
+        .scene-1 {
+            z-index: 10;
+        }
+        
+        .hook-headline {
+            font-size: 22px;
+            font-weight: 900;
+            color: #FFFFFF;
+            text-align: center;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            transform: translateX(-100%);
+            max-width: 280px;
+            word-wrap: break-word;
+        }
+        
+        .gold-prize-icon {
+            width: 60px;
+            height: 60px;
+            background-image: url('assests/gold.f265b90d.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transform: scale(0);
+        }
+        
+        /* Scene 2: Tagline */
+        .scene-2 {
+            z-index: 8;
+        }
+        
+        .tagline-text {
+            font-size: 18px;
+            font-weight: 800;
+            color: #FFFFFF;
+            text-align: center;
+            line-height: 1.4;
+            max-width: 280px;
+            word-wrap: break-word;
+            opacity: 0;
+            transform: translateY(30px) scale(0.8);
+        }
+        
+        .tagline-word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        /* Scene 3: Website Promotion */
+        .scene-3 {
+            z-index: 6;
+        }
+        
+        .website-promo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #FFFFFF;
+            text-align: center;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: scale(0);
+            max-width: 280px;
+            word-wrap: break-word;
+        }
+        
+        /* Animated Prize Icons */
+        .prize-icon {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0;
+            transform: scale(0);
+        }
+        
+        .prize-red {
+            background-image: url('assests/red.f374f53f.png');
+            top: 30px;
+            left: 30px;
+        }
+        
+        .prize-purple {
+            background-image: url('assests/purple.1ae65ed7.png');
+            top: 50px;
+            right: 40px;
+        }
+        
+        .prize-gold {
+            background-image: url('assests/gold.f265b90d.png');
+            bottom: 60px;
+            left: 40px;
+        }
+        
+        .prize-green {
+            background-image: url('assests/green.46b8771e.png');
+            bottom: 40px;
+            right: 30px;
+        }
+        
+        /* CTA Button */
+        .cta-button {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #2563EB, #1d4ed8);
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+            opacity: 0;
+            z-index: 15;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateX(-50%) translateY(-2px);
+            box-shadow: 0 6px 25px rgba(37, 99, 235, 0.6);
+        }
+        
+        /* Glow Effects */
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+            }
+            to {
+                box-shadow: 0 6px 25px rgba(37, 99, 235, 0.8);
+            }
+        }
+        
+        /* Slide animations */
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideOutLeft {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-100%);
+            }
+        }
+        
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(100%);
+            }
+        }
+        
+        /* Floating animation for prize icons */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(-5px) rotate(-3deg);
+            }
+            75% {
+                transform: translateY(-15px) rotate(3deg);
+            }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Scatter animation */
+        @keyframes scatter {
+            0% {
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+            }
+        }
+        
+        .scatter {
+            animation: scatter 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <div id="ad-container">
+        <!-- Background Particles -->
+        <div class="bg-particles"></div>
+        
+        <!-- Scene 0: Opening - Mascot & Logo -->
+        <div class="scene scene-0">
+            <div class="mascot"></div>
+            <div class="logo-wordmark"></div>
+        </div>
+        
+        <!-- Scene 1: Hook -->
+        <div class="scene scene-1">
+            <div class="hook-headline">Win Huge Crypto Prizes</div>
+            <div class="gold-prize-icon"></div>
+        </div>
+        
+        <!-- Scene 2: Tagline -->
+        <div class="scene scene-2">
+            <div class="tagline-text">
+                <span class="tagline-word">The</span>
+                <span class="tagline-word">World's</span>
+                <span class="tagline-word">Best</span>
+                <span class="tagline-word">Crypto</span>
+                <span class="tagline-word">Casino</span>
+                <span class="tagline-word">and</span>
+                <span class="tagline-word">Prize</span>
+                <span class="tagline-word">Winning</span>
+                <span class="tagline-word">Platform</span>
+            </div>
+        </div>
+        
+        <!-- Scene 3: Website Promotion -->
+        <div class="scene scene-3">
+            <div class="website-promo">metawin.com</div>
+        </div>
+        
+        <!-- Animated Prize Icons -->
+        <div class="prize-icon prize-red"></div>
+        <div class="prize-icon prize-purple"></div>
+        <div class="prize-icon prize-gold"></div>
+        <div class="prize-icon prize-green"></div>
+        
+        <!-- CTA Button -->
+        <button class="cta-button">Play Now</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        // Initialize GSAP timeline
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
+        
+        // Set initial states
+        gsap.set(".bg-particles", { opacity: 0 });
+        gsap.set(".scene", { opacity: 0 });
+        gsap.set(".mascot", { opacity: 0, scale: 0 });
+        gsap.set(".logo-wordmark", { opacity: 0, scale: 0 });
+        gsap.set(".hook-headline", { x: "-100%" });
+        gsap.set(".gold-prize-icon", { scale: 0 });
+        gsap.set(".tagline-text", { opacity: 0, y: 30, scale: 0.8 });
+        gsap.set(".tagline-word", { opacity: 0, y: 20 });
+        gsap.set(".website-promo", { opacity: 0, scale: 0 });
+        gsap.set(".prize-icon", { opacity: 0, scale: 0 });
+        gsap.set(".cta-button", { opacity: 0, y: 20 });
+        
+        // Animation sequence
+        tl
+        // Background particles fade in
+        .to(".bg-particles", { opacity: 1, duration: 0.6, ease: "power2.out" })
+        
+        // SCENE 0: Opening - Mascot & Logo (0.0s - 0.5s)
+        .set(".scene-0", { opacity: 1 })
+        .to(".mascot", { 
+            opacity: 1, 
+            scale: 1, 
+            duration: 0.6, 
+            ease: "back.out(1.7)" 
+        }, "-=0.4")
+        .to(".logo-wordmark", { 
+            opacity: 1, 
+            scale: 1, 
+            duration: 0.6, 
+            ease: "back.out(1.7)" 
+        }, "-=0.3")
+        
+        // Quick fade out Scene 0
+        .to(".mascot", { 
+            opacity: 0, 
+            scale: 0, 
+            duration: 0.3, 
+            ease: "power2.in" 
+        })
+        .to(".logo-wordmark", { 
+            opacity: 0, 
+            scale: 0, 
+            duration: 0.3, 
+            ease: "power2.in" 
+        }, "-=0.3")
+        .set(".scene-0", { opacity: 0 })
+        
+        // SCENE 1: Hook (0.5s - 1.5s)
+        .set(".scene-1", { opacity: 1 })
+        .to(".hook-headline", { 
+            x: 0, 
+            duration: 0.6, 
+            ease: "back.out(1.7)" 
+        })
+        .to(".gold-prize-icon", { 
+            scale: 1, 
+            duration: 0.6, 
+            ease: "back.out(1.7)" 
+        }, "-=0.3")
+        
+        // Quick hold Scene 1
+        .to({}, { duration: 0.3 })
+        
+        // Fast slide out Scene 1
+        .to(".hook-headline", { 
+            x: "-100%", 
+            duration: 0.4, 
+            ease: "power2.in" 
+        })
+        .to(".gold-prize-icon", { 
+            scale: 0, 
+            duration: 0.4, 
+            ease: "power2.in" 
+        }, "-=0.4")
+        .set(".scene-1", { opacity: 0 })
+        
+        // SCENE 2: Tagline (1.5s - 2.8s)
+        .set(".scene-2", { opacity: 1 })
+        .to(".tagline-text", { 
+            opacity: 1, 
+            y: 0, 
+            scale: 1, 
+            duration: 0.8, 
+            ease: "back.out(1.7)" 
+        })
+        
+        // Word-by-word animation
+        .to(".tagline-word", { 
+            opacity: 1, 
+            y: 0, 
+            duration: 0.4, 
+            ease: "back.out(1.7)", 
+            stagger: 0.1 
+        }, "-=0.4")
+        
+        // Hold Scene 2
+        .to({}, { duration: 0.5 })
+        
+        // Fade out Scene 2
+        .to(".tagline-text", { 
+            opacity: 0, 
+            y: -30, 
+            scale: 0.8, 
+            duration: 0.5, 
+            ease: "power2.in" 
+        })
+        .set(".scene-2", { opacity: 0 })
+        
+        // SCENE 3: Website Promotion (2.8s - 4.3s)
+        .set(".scene-3", { opacity: 1 })
+        .to(".website-promo", { 
+            opacity: 1, 
+            scale: 1, 
+            duration: 0.8, 
+            ease: "back.out(1.7)" 
+        })
+        
+        // Animate prize icons with scatter effect
+        .to(".prize-icon", { 
+            opacity: 1, 
+            scale: 1, 
+            duration: 0.8, 
+            ease: "back.out(1.7)", 
+            stagger: 0.1 
+        }, "-=0.4")
+        .addClass(".prize-icon", "floating")
+        
+        // CTA Button appears
+        .to(".cta-button", { 
+            opacity: 1, 
+            y: 0, 
+            duration: 0.6, 
+            ease: "back.out(1.7)" 
+        }, "-=0.4")
+        .addClass(".cta-button", "glow")
+        
+        // Hold final scene
+        .to({}, { duration: 1 })
+        
+        // Fade out everything
+        .to(".cta-button", { 
+            opacity: 0, 
+            duration: 0.4, 
+            ease: "power2.in" 
+        })
+        .removeClass(".cta-button", "glow")
+        .to(".website-promo", { 
+            opacity: 0, 
+            scale: 0, 
+            duration: 0.4, 
+            ease: "power2.in" 
+        })
+        .to(".prize-icon", { 
+            opacity: 0, 
+            scale: 0, 
+            duration: 0.4, 
+            ease: "power2.in" 
+        })
+        .removeClass(".prize-icon", "floating")
+        .set(".scene-3", { opacity: 0 })
+        .to(".bg-particles", { opacity: 0, duration: 0.4, ease: "power2.in" })
+        
+        // Reset for loop
+        .set(".mascot", { opacity: 0, scale: 0 })
+        .set(".logo-wordmark", { opacity: 0, scale: 0 })
+        .set(".hook-headline", { x: "-100%" })
+        .set(".gold-prize-icon", { scale: 0 })
+        .set(".tagline-text", { opacity: 0, y: 30, scale: 0.8 })
+        .set(".tagline-word", { opacity: 0, y: 20 })
+        .set(".website-promo", { opacity: 0, scale: 0 })
+        .set(".prize-icon", { opacity: 0, scale: 0 })
+        .set(".cta-button", { opacity: 0, y: 20 });
+        
+        // Add click handler
+        document.getElementById('ad-container').addEventListener('click', function() {
+            window.open('https://METAWIN.com', '_blank');
+        });
+    </script>
+</body>
+</html>
